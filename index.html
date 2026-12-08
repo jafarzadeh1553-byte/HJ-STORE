@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>HJ STORE | Download Center</title>
 
 <style>
@@ -28,6 +29,141 @@ body {
     font-family: Tahoma, Arial, sans-serif;
     min-height: 100vh;
 }
+
+/* ================= INTRO ================= */
+
+#hj-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #090909;
+    display: grid;
+    place-items: center;
+    transition: opacity .8s, visibility .8s;
+}
+
+#hj-intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.hj-stage {
+    width: 240px;
+    height: 240px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.hj-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 15px white;
+}
+
+.hj-letter {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    color: white;
+    font: bold 32px Arial;
+    text-shadow: 0 0 12px red;
+    opacity: 0;
+}
+
+.hj-letter:nth-child(2) {
+    animation: hj-v1 2.3s ease-in-out forwards;
+}
+
+.hj-letter:nth-child(3) {
+    animation: hj-v2 2.3s ease-in-out forwards;
+}
+
+.hj-letter:nth-child(4) {
+    animation: hj-h 2.3s ease-in-out forwards;
+}
+
+@keyframes hj-v1 {
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) translateY(-100px);
+    }
+    15%, 70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(.1);
+    }
+}
+
+@keyframes hj-v2 {
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) rotate(120deg) translateY(-100px) rotate(-120deg);
+    }
+    15%, 70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(.1);
+    }
+}
+
+@keyframes hj-h {
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) rotate(240deg) translateY(-100px) rotate(-240deg);
+    }
+    15%, 70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(.1);
+    }
+}
+
+.hj-orbit {
+    position: absolute;
+    inset: 0;
+    animation: hj-spin 2.3s ease-in-out forwards;
+}
+
+@keyframes hj-spin {
+    0% { transform: rotate(0deg); }
+    70% { transform: rotate(720deg); }
+    100% { transform: rotate(900deg) scale(.1); }
+}
+
+.hj-circle {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: #ff0000;
+    color: #000;
+    display: grid;
+    place-items: center;
+    font: 900 40px Arial;
+    transform: scale(0);
+    opacity: 0;
+    box-shadow: 0 0 25px #ff0000, 0 0 65px #ff000077;
+    animation: hj-pop .7s 2.15s cubic-bezier(.2,1.5,.5,1) forwards;
+}
+
+@keyframes hj-pop {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ================= HEADER ================= */
 
 header {
     height: 75px;
@@ -81,6 +217,8 @@ nav a:hover {
     color: var(--red);
 }
 
+/* ================= HERO ================= */
+
 .hero {
     padding: 85px 8% 65px;
     background:
@@ -122,6 +260,8 @@ nav a:hover {
     margin-top: 25px;
     border-radius: 5px;
 }
+
+/* ================= PRODUCTS ================= */
 
 main {
     padding: 50px 7%;
@@ -288,6 +428,7 @@ main {
     color: #777;
     font-size: 10px;
     margin: 17px 0;
+    gap: 8px;
 }
 
 .actions {
@@ -313,6 +454,11 @@ main {
     border-color: var(--red);
 }
 
+.btn.disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
 .btn:hover {
     filter: brightness(1.2);
 }
@@ -323,6 +469,8 @@ main {
     padding: 50px;
     color: var(--muted);
 }
+
+/* ================= FOOTER ================= */
 
 footer {
     border-top: 1px solid #292929;
@@ -337,7 +485,7 @@ footer strong {
     color: var(--red);
 }
 
-/* Preview window */
+/* ================= MODAL ================= */
 
 .modal {
     display: none;
@@ -392,27 +540,64 @@ footer strong {
     border-radius: 6px;
 }
 
+/* ================= MOBILE ================= */
+
 @media(max-width:600px) {
     header {
         padding: 0 5%;
     }
+
     nav {
         gap: 10px;
     }
+
     nav a {
         font-size: 11px;
     }
+
     .hero {
         padding: 65px 6%;
     }
+
     main {
         padding: 35px 5%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    #hj-intro,
+    .hj-letter,
+    .hj-orbit,
+    .hj-circle {
+        animation-duration: .01ms !important;
+    }
+
+    .card {
+        transition: none;
     }
 }
 </style>
 </head>
 
 <body>
+
+<!-- INTRO ANIMATION -->
+
+<div id="hj-intro">
+    <div class="hj-stage">
+        <div class="hj-dot"></div>
+
+        <div class="hj-orbit">
+            <span class="hj-letter">V</span>
+            <span class="hj-letter">V</span>
+            <span class="hj-letter">H</span>
+        </div>
+
+        <div class="hj-circle">HJ</div>
+    </div>
+</div>
+
+<!-- HEADER -->
 
 <header>
     <div class="logo">
@@ -426,6 +611,8 @@ footer strong {
         <a href="#about">درباره ما</a>
     </nav>
 </header>
+
+<!-- HERO -->
 
 <section class="hero">
     <div class="hero-label">HJ SOFTWARE DISTRIBUTION</div>
@@ -441,11 +628,13 @@ footer strong {
     <div class="hero-line"></div>
 </section>
 
+<!-- PRODUCTS -->
+
 <main id="products">
 
     <div class="section-title">
         <h2>محصولات <span>HJ</span></h2>
-        <div class="count" id="count"></div>
+        <div class="count" id="count">LOADING...</div>
     </div>
 
     <div class="tools">
@@ -461,15 +650,21 @@ footer strong {
         <button class="filter" data-category="other">سایر</button>
     </div>
 
-    <div class="products" id="products-list"></div>
+    <div class="products" id="products-list">
+        <div class="empty">در حال دریافت محصولات...</div>
+    </div>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer id="about">
     <strong>HJ STORE</strong><br>
     Official HJ Download Center<br>
     © 2026 HJ. All rights reserved.
 </footer>
+
+<!-- PREVIEW MODAL -->
 
 <div class="modal" id="modal">
     <div class="modal-box">
@@ -483,11 +678,12 @@ footer strong {
 <script>
 
 // =====================================
-// HJ STORE PRODUCT DATABASE
-// برای اضافه کردن محصول، یک مورد جدید بساز
+// HJ STORE PRODUCT SYSTEM
 // =====================================
 
-const products = [
+// محصولات پیش فرض در صورت نبودن products.json
+
+const defaultProducts = [
 
     {
         name: "HJ AI TERMINAL",
@@ -515,35 +711,127 @@ const products = [
 
 ];
 
+let products = [];
+let currentCategory = "all";
+
+// =====================================
+// SECURITY HELPERS
 // =====================================
 
-let currentCategory = "all";
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function safeURL(value) {
+    if (!value) return "";
+
+    try {
+        const url = new URL(String(value), window.location.href);
+
+        if (
+            url.protocol === "https:" ||
+            url.protocol === "http:"
+        ) {
+            return url.href;
+        }
+    } catch (e) {}
+
+    return "";
+}
+
+function iconHTML(value) {
+    const icon = String(value || "📦");
+    const url = safeURL(icon);
+
+    if (url && /^https?:\/\//i.test(icon)) {
+        return `<img src="${escapeHTML(url)}" alt="">`;
+    }
+
+    return escapeHTML(icon);
+}
+
+// =====================================
+// LOAD PRODUCTS FROM GITHUB
+// =====================================
+
+async function loadProducts() {
+
+    try {
+
+        const response = await fetch(
+            "products.json?v=" + Date.now(),
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("products.json not found");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid products.json");
+        }
+
+        products = data;
+
+        console.log("HJ STORE: products.json loaded");
+
+    } catch (error) {
+
+        console.warn(
+            "HJ STORE: Using default products",
+            error
+        );
+
+        products = defaultProducts;
+
+    }
+
+    render();
+}
+
+// =====================================
+// RENDER PRODUCTS
+// =====================================
 
 function render() {
 
     const query =
-        document.getElementById("search").value.toLowerCase();
+        document.getElementById("search").value
+        .trim()
+        .toLowerCase();
 
     const filtered = products.filter(p => {
 
         const matchName =
-            p.name.toLowerCase().includes(query);
+            String(p.name || "").toLowerCase().includes(query);
 
         const matchCategory =
             currentCategory === "all" ||
             p.category === currentCategory;
 
         return matchName && matchCategory;
+
     });
 
     document.getElementById("count").textContent =
         filtered.length + " PRODUCTS";
 
-    const list = document.getElementById("products-list");
+    const list =
+        document.getElementById("products-list");
 
     if (!filtered.length) {
+
         list.innerHTML =
             '<div class="empty">محصولی پیدا نشد.</div>';
+
         return;
     }
 
@@ -551,14 +839,31 @@ function render() {
 
         const originalIndex = products.indexOf(p);
 
-        const image = p.image
-            ? `<img src="${p.image}" alt="${p.name}"
+        const imageURL = safeURL(p.image);
+
+        const image = imageURL
+            ? `<img src="${escapeHTML(imageURL)}"
+                alt="${escapeHTML(p.name)}"
                 onerror="this.style.display='none'">`
             : "";
 
-        const icon = p.icon.startsWith("http")
-            ? `<img src="${p.icon}" alt="">`
-            : p.icon;
+        const icon = iconHTML(p.icon);
+
+        const downloadURL = safeURL(p.download);
+
+        const downloadButton = downloadURL
+            ? `<a class="btn primary"
+                href="${escapeHTML(downloadURL)}"
+                target="_blank"
+                rel="noopener noreferrer">
+                دانلود
+              </a>`
+            : `<a class="btn primary disabled"
+                href="#"
+                aria-disabled="true"
+                onclick="return false">
+                به زودی
+              </a>`;
 
         return `
         <article class="card">
@@ -572,30 +877,41 @@ function render() {
                 <div class="preview-label">
                     VIEW PREVIEW
                 </div>
+
             </div>
 
             <div class="card-content">
 
                 <div class="product-heading">
 
-                    <div class="product-icon">${icon}</div>
+                    <div class="product-icon">
+                        ${icon}
+                    </div>
 
                     <div>
-                        <h3>${p.name}</h3>
+                        <h3>${escapeHTML(p.name)}</h3>
+
                         <div class="category">
-                            ${p.category.toUpperCase()}
+                            ${escapeHTML(
+                                String(p.category || "other").toUpperCase()
+                            )}
                         </div>
                     </div>
 
                 </div>
 
                 <div class="description">
-                    ${p.description}
+                    ${escapeHTML(p.description)}
                 </div>
 
                 <div class="details">
-                    <span>VERSION: ${p.version}</span>
-                    <span>${p.size}</span>
+                    <span>
+                        VERSION: ${escapeHTML(p.version || "-")}
+                    </span>
+
+                    <span>
+                        ${escapeHTML(p.size || "-")}
+                    </span>
                 </div>
 
                 <div class="actions">
@@ -605,48 +921,62 @@ function render() {
                         جزئیات
                     </button>
 
-                    <a class="btn primary"
-                        href="${p.download || '#'}"
-                        ${p.download
-                            ? 'target="_blank" rel="noopener"'
-                            : 'onclick="return false"'}
-                        >
-                        دانلود
-                    </a>
+                    ${downloadButton}
 
                 </div>
+
             </div>
         </article>
         `;
+
     }).join("");
 
 }
+
+// =====================================
+// PRODUCT DETAILS
+// =====================================
 
 function openModal(index) {
 
     const p = products[index];
 
+    if (!p) return;
+
     document.getElementById("modal-title").textContent =
-        p.name;
+        p.name || "";
 
     document.getElementById("modal-description").textContent =
-        p.description;
+        p.description || "";
 
-    const img = document.getElementById("modal-image");
+    const img =
+        document.getElementById("modal-image");
 
-    img.src = p.image || "";
-    img.style.display = p.image ? "block" : "none";
+    const imageURL = safeURL(p.image);
+
+    img.src = imageURL || "";
+    img.style.display = imageURL ? "block" : "none";
 
     document.getElementById("modal").classList.add("show");
 }
 
 function closeModal() {
-    document.getElementById("modal").classList.remove("show");
+
+    document.getElementById("modal")
+        .classList.remove("show");
+
 }
 
-document.getElementById("search").addEventListener(
-    "input", render
-);
+// =====================================
+// SEARCH
+// =====================================
+
+document.getElementById("search")
+    .addEventListener("input", render);
+
+// =====================================
+// CATEGORY FILTER
+// =====================================
 
 document.querySelectorAll(".filter").forEach(button => {
 
@@ -661,17 +991,51 @@ document.querySelectorAll(".filter").forEach(button => {
         currentCategory = button.dataset.category;
 
         render();
+
     });
 
 });
 
-document.getElementById("modal").addEventListener(
-    "click", event => {
-        if (event.target.id === "modal") closeModal();
-    }
-);
+// =====================================
+// MODAL EVENTS
+// =====================================
 
-render();
+document.getElementById("modal")
+    .addEventListener("click", event => {
+
+        if (event.target.id === "modal") {
+            closeModal();
+        }
+
+    });
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeModal();
+    }
+
+});
+
+// =====================================
+// START
+// =====================================
+
+loadProducts();
+
+// INTRO EXIT
+
+setTimeout(() => {
+
+    const intro = document.getElementById("hj-intro");
+
+    if (!intro) return;
+
+    intro.classList.add("hide");
+
+    setTimeout(() => intro.remove(), 850);
+
+}, 3900);
 
 </script>
 
