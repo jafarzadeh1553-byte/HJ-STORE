@@ -1,0 +1,679 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HJ STORE | Download Center</title>
+
+<style>
+:root {
+    --red: #ed2028;
+    --bg: #090909;
+    --panel: #151515;
+    --panel2: #1d1d1d;
+    --text: #f5f5f5;
+    --muted: #929292;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    height: 75px;
+    background: #101010;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: bold;
+    direction: ltr;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    background: var(--red);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 21px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+.hero {
+    padding: 85px 8% 65px;
+    background:
+        radial-gradient(ellipse at 80% 10%, #451013 0%, transparent 48%),
+        linear-gradient(120deg, #0c0c0c, #151010);
+    border-bottom: 1px solid #292020;
+}
+
+.hero-label {
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 3px;
+    direction: ltr;
+    text-align: right;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 7vw, 65px);
+    margin: 20px 0;
+    direction: ltr;
+    text-align: right;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    color: #aaa;
+    line-height: 2;
+    max-width: 550px;
+    font-size: 14px;
+}
+
+.hero-line {
+    width: 75px;
+    height: 4px;
+    background: var(--red);
+    margin-top: 25px;
+    border-radius: 5px;
+}
+
+main {
+    padding: 50px 7%;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 23px;
+}
+
+.section-title h2 span {
+    color: var(--red);
+}
+
+.count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tools {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.search {
+    flex: 1;
+    min-width: 200px;
+    background: var(--panel);
+    border: 1px solid #333;
+    border-radius: 9px;
+    color: white;
+    padding: 14px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: var(--red);
+}
+
+.filter {
+    background: var(--panel);
+    border: 1px solid #333;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.filter.active,
+.filter:hover {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #292929;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--red);
+}
+
+.preview {
+    height: 155px;
+    background: #202020;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.preview .placeholder {
+    font-size: 55px;
+}
+
+.preview-label {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #000c;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+    color: white;
+}
+
+.card-content {
+    padding: 17px;
+}
+
+.product-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.product-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background: #321315;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.product-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-heading h3 {
+    font-size: 16px;
+    direction: ltr;
+    text-align: right;
+}
+
+.category {
+    color: var(--red);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.description {
+    color: #999;
+    font-size: 12px;
+    line-height: 2;
+    min-height: 48px;
+}
+
+.details {
+    display: flex;
+    justify-content: space-between;
+    color: #777;
+    font-size: 10px;
+    margin: 17px 0;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    flex: 1;
+    padding: 11px 5px;
+    border-radius: 7px;
+    border: 1px solid #444;
+    background: #222;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.btn.primary {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.btn:hover {
+    filter: brightness(1.2);
+}
+
+.empty {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 50px;
+    color: var(--muted);
+}
+
+footer {
+    border-top: 1px solid #292929;
+    padding: 35px 7%;
+    text-align: center;
+    color: #777;
+    font-size: 11px;
+    line-height: 2.5;
+}
+
+footer strong {
+    color: var(--red);
+}
+
+/* Preview window */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    z-index: 20;
+    padding: 20px;
+    place-items: center;
+}
+
+.modal.show {
+    display: grid;
+}
+
+.modal-box {
+    width: min(700px, 100%);
+    background: #151515;
+    border: 1px solid #444;
+    border-radius: 14px;
+    padding: 20px;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.modal-box img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.modal-box h2 {
+    color: var(--red);
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: #bbb;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.close {
+    float: left;
+    background: #292929;
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 5%;
+    }
+    nav {
+        gap: 10px;
+    }
+    nav a {
+        font-size: 11px;
+    }
+    .hero {
+        padding: 65px 6%;
+    }
+    main {
+        padding: 35px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">HJ</div>
+        <div>HJ <span>STORE</span></div>
+    </div>
+
+    <nav>
+        <a href="#">خانه</a>
+        <a href="#products">محصولات</a>
+        <a href="#about">درباره ما</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-label">HJ SOFTWARE DISTRIBUTION</div>
+
+    <h1>HJ <span>STORE</span></h1>
+
+    <p>
+        مرکز رسمی دانلود نرم افزارها، ابزارها و پروژه های HJ.
+        محصولات را مشاهده کنید، تصاویرشان را ببینید
+        و نسخه مورد نظر خود را دانلود کنید.
+    </p>
+
+    <div class="hero-line"></div>
+</section>
+
+<main id="products">
+
+    <div class="section-title">
+        <h2>محصولات <span>HJ</span></h2>
+        <div class="count" id="count"></div>
+    </div>
+
+    <div class="tools">
+        <input
+            class="search"
+            id="search"
+            placeholder="جستجوی محصولات..."
+        >
+
+        <button class="filter active" data-category="all">همه</button>
+        <button class="filter" data-category="software">نرم افزار</button>
+        <button class="filter" data-category="game">بازی</button>
+        <button class="filter" data-category="other">سایر</button>
+    </div>
+
+    <div class="products" id="products-list"></div>
+
+</main>
+
+<footer id="about">
+    <strong>HJ STORE</strong><br>
+    Official HJ Download Center<br>
+    © 2026 HJ. All rights reserved.
+</footer>
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal()">CLOSE ×</button>
+        <h2 id="modal-title"></h2>
+        <img id="modal-image" alt="Product preview">
+        <p id="modal-description"></p>
+    </div>
+</div>
+
+<script>
+
+// =====================================
+// HJ STORE PRODUCT DATABASE
+// برای اضافه کردن محصول، یک مورد جدید بساز
+// =====================================
+
+const products = [
+
+    {
+        name: "HJ AI TERMINAL",
+        category: "software",
+        version: "1.0",
+        size: "Coming soon",
+        icon: "💻",
+        image: "images/terminal.jpg",
+        description:
+            "ترمینال اختصاصی HJ با طراحی الهام گرفته از محیط DOS و CMD.",
+        download: ""
+    },
+
+    {
+        name: "HJ CRAFT",
+        category: "game",
+        version: "1.0",
+        size: "Coming soon",
+        icon: "🎮",
+        image: "images/craft.jpg",
+        description:
+            "پروژه بازی سازی HJ با دنیای سه بعدی و امکانات مختلف.",
+        download: ""
+    }
+
+];
+
+// =====================================
+
+let currentCategory = "all";
+
+function render() {
+
+    const query =
+        document.getElementById("search").value.toLowerCase();
+
+    const filtered = products.filter(p => {
+
+        const matchName =
+            p.name.toLowerCase().includes(query);
+
+        const matchCategory =
+            currentCategory === "all" ||
+            p.category === currentCategory;
+
+        return matchName && matchCategory;
+    });
+
+    document.getElementById("count").textContent =
+        filtered.length + " PRODUCTS";
+
+    const list = document.getElementById("products-list");
+
+    if (!filtered.length) {
+        list.innerHTML =
+            '<div class="empty">محصولی پیدا نشد.</div>';
+        return;
+    }
+
+    list.innerHTML = filtered.map((p, index) => {
+
+        const originalIndex = products.indexOf(p);
+
+        const image = p.image
+            ? `<img src="${p.image}" alt="${p.name}"
+                onerror="this.style.display='none'">`
+            : "";
+
+        const icon = p.icon.startsWith("http")
+            ? `<img src="${p.icon}" alt="">`
+            : p.icon;
+
+        return `
+        <article class="card">
+
+            <div class="preview"
+                onclick="openModal(${originalIndex})">
+
+                ${image ||
+                    `<div class="placeholder">${icon}</div>`}
+
+                <div class="preview-label">
+                    VIEW PREVIEW
+                </div>
+            </div>
+
+            <div class="card-content">
+
+                <div class="product-heading">
+
+                    <div class="product-icon">${icon}</div>
+
+                    <div>
+                        <h3>${p.name}</h3>
+                        <div class="category">
+                            ${p.category.toUpperCase()}
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="description">
+                    ${p.description}
+                </div>
+
+                <div class="details">
+                    <span>VERSION: ${p.version}</span>
+                    <span>${p.size}</span>
+                </div>
+
+                <div class="actions">
+
+                    <button class="btn"
+                        onclick="openModal(${originalIndex})">
+                        جزئیات
+                    </button>
+
+                    <a class="btn primary"
+                        href="${p.download || '#'}"
+                        ${p.download
+                            ? 'target="_blank" rel="noopener"'
+                            : 'onclick="return false"'}
+                        >
+                        دانلود
+                    </a>
+
+                </div>
+            </div>
+        </article>
+        `;
+    }).join("");
+
+}
+
+function openModal(index) {
+
+    const p = products[index];
+
+    document.getElementById("modal-title").textContent =
+        p.name;
+
+    document.getElementById("modal-description").textContent =
+        p.description;
+
+    const img = document.getElementById("modal-image");
+
+    img.src = p.image || "";
+    img.style.display = p.image ? "block" : "none";
+
+    document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+    document.getElementById("modal").classList.remove("show");
+}
+
+document.getElementById("search").addEventListener(
+    "input", render
+);
+
+document.querySelectorAll(".filter").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll(".filter").forEach(b =>
+            b.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        currentCategory = button.dataset.category;
+
+        render();
+    });
+
+});
+
+document.getElementById("modal").addEventListener(
+    "click", event => {
+        if (event.target.id === "modal") closeModal();
+    }
+);
+
+render();
+
+</script>
+
+</body>
+</html>
